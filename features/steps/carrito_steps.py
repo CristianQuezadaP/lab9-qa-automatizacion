@@ -22,21 +22,17 @@ def step_aplicar_descuento(context, codigo):
 
 @then('el carrito tiene {n:d} articulo')
 def step_carrito_tiene_1(context, n):
-    assert context.carrito.cantidad() == n, \
-        f'Esperado {n}, obtenido {context.carrito.cantidad()}'
+    assert context.carrito.cantidad() == n
 
 @then('el carrito tiene {n:d} articulos')
 def step_carrito_tiene_n(context, n):
-    assert context.carrito.cantidad() == n, \
-        f'Esperado {n}, obtenido {context.carrito.cantidad()}'
+    assert context.carrito.cantidad() == n
 
 @then('el total del carrito es {total:d}')
 def step_total_carrito(context, total):
-    assert context.carrito.total() == total, \
-        f'Esperado {total}, obtenido {context.carrito.total()}'
+    assert context.carrito.total() == total
 
 @then('el total con descuento es {total_final:d}')
 def step_total_con_descuento(context, total_final):
     resultado = calcular_descuento(context.carrito.total(), context.codigo_descuento)
-    assert resultado == pytest.approx(total_final), \
-        f'Esperado {total_final}, obtenido {resultado}'
+    assert resultado == total_final
