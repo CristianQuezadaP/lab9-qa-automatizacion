@@ -27,7 +27,7 @@ Feature: Gestion del carrito de compras
 
   Scenario Outline: Aplicar descuento por volumen
     When agrego el producto "Monitor" con precio 300 y cantidad <cantidad>
-    And aplico el codigo de descuento "<codigo^>"
+    And aplico el codigo de descuento "<codigo>"
     Then el total con descuento es <total_final>
     Examples:
       | cantidad | codigo  | total_final |
